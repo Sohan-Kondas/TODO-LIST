@@ -1,0 +1,306 @@
+/* General body and container */
+body {
+  background: linear-gradient(135deg, #a8edea 0%, #fed6e3 100%);
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  color: #444;
+  min-height: 100vh;
+  margin: 0;
+  padding: 2rem 1rem;
+}
+
+.container {
+  max-width: 600px;
+  margin: auto;
+  background: #fff;
+  padding: 2.5rem 2rem;
+  border-radius: 20px;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.12);
+  transition: box-shadow 0.3s ease;
+}
+
+.container:hover {
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.18);
+}
+
+/* Heading */
+h2 {
+  font-weight: 700;
+  font-size: 2.4rem;
+  color: #353535;
+  text-align: center;
+  margin-bottom: 2rem;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  user-select: none;
+}
+
+/* Form styling */
+form.d-flex {
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+form.d-flex input[type="text"],
+form.d-flex input[type="date"] {
+  flex-grow: 1;
+  border: 2px solid #ddd;
+  border-radius: 12px;
+  padding: 0.75rem 1rem;
+  font-size: 1.1rem;
+  transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+form.d-flex input[type="text"]:focus,
+form.d-flex input[type="date"]:focus {
+  outline: none;
+  border-color: #fd7590;
+  box-shadow: 0 0 8px #fd7590aa;
+}
+
+form.d-flex button {
+  background-color: #fd7590;
+  border: none;
+  border-radius: 12px;
+  color: white;
+  font-weight: 600;
+  padding: 0 1.3rem;
+  font-size: 1.1rem;
+  cursor: pointer;
+  box-shadow: 0 6px 16px #fd7590bb;
+  transition: background-color 0.3s ease, box-shadow 0.3s ease;
+  flex-shrink: 0;
+}
+
+form.d-flex button:hover {
+  background-color: #e04a6f;
+  box-shadow: 0 8px 20px #e04a6fcc;
+}
+
+/* List group styling */
+ul.list-group {
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 6px 20px rgba(0,0,0,0.08);
+}
+
+.list-group-item {
+  background-color: #fff;
+  border: none;
+  border-bottom: 1px solid #eee;
+  padding: 1rem 1.5rem;
+  font-size: 1.15rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  transition: background-color 0.3s ease;
+  cursor: pointer;
+  user-select: none;
+}
+
+.list-group-item:hover {
+  background-color: #ffeaeb;
+}
+
+.list-group-item:last-child {
+  border-bottom: none;
+}
+
+.list-group-item span small {
+  font-size: 0.875rem;
+  color: #999;
+  margin-left: 0.6rem;
+  font-style: italic;
+}
+
+.list-group-item del {
+  color: #999;
+  opacity: 0.7;
+}
+
+.list-group-item div button,
+.list-group-item div a {
+  margin-left: 0.35rem;
+  border-radius: 14px;
+  padding: 0.27rem 0.65rem;
+  font-size: 1rem;
+  box-shadow: 0 3px 12px rgba(253, 117, 144, 0.4);
+  transition: all 0.3s ease;
+}
+
+.list-group-item div button:hover,
+.list-group-item div a:hover {
+  box-shadow: 0 5px 16px rgba(253, 117, 144, 0.7);
+  color: #fd7590 !important;
+}
+
+.btn-outline-danger:hover {
+  background-color: #fd7590 !important;
+  color: white !important;
+  box-shadow: 0 6px 20px #e04a6fcc !important;
+}
+
+.btn-outline-primary:hover {
+  background-color: #fd7590 !important;
+  color: white !important;
+  box-shadow: 0 6px 20px #e04a6fcc !important;
+}
+
+.btn-outline-secondary:hover {
+  background-color: #fd7590 !important;
+  color: white !important;
+  box-shadow: 0 6px 20px #e04a6fcc !important;
+}
+
+/* Modal styling */
+#editForm {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background: white;
+  z-index: 1050;
+  border-radius: 20px;
+  padding: 2rem 2.5rem;
+  box-shadow: 0 12px 40px rgba(0,0,0,0.2);
+  width: 90%;
+  max-width: 400px;
+  display: none;
+  user-select: none;
+}
+
+#editForm h5 {
+  margin-bottom: 1.5rem;
+  font-weight: 700;
+  color: #fd7590;
+  text-align: center;
+}
+
+#editForm input {
+  width: 100%;
+  font-size: 1.15rem;
+  margin-bottom: 1.25rem;
+  padding: 0.7rem 1rem;
+  border-radius: 12px;
+  border: 1.8px solid #ddd;
+  transition: box-shadow 0.3s ease, border-color 0.3s ease;
+}
+
+#editForm input:focus {
+  outline: none;
+  border-color: #fd7590;
+  box-shadow: 0 0 14px #fd7590bb;
+}
+
+#editForm button {
+  width: 48%;
+  font-weight: 600;
+  font-size: 1.1rem;
+  padding: 0.5rem 0;
+  border-radius: 12px;
+  border: none;
+  cursor: pointer;
+  transition: background-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+#editForm button:first-child {
+  background-color: #fd7590;
+  color: white;
+  box-shadow: 0 6px 16px #fd7590cc;
+}
+
+#editForm button:first-child:hover {
+  background-color: #e04a6f;
+  box-shadow: 0 8px 22px #e04a6fdd;
+}
+
+#editForm button:last-child {
+  background-color: #bbb;
+  color: white;
+  margin-left: 4%;
+  box-shadow: 0 6px 16px #bbb;
+}
+
+#editForm button:last-child:hover {
+  background-color: #999;
+  box-shadow: 0 8px 22px #888;
+}
+
+/* Responsive adjustments */
+@media (max-width: 600px) {
+  .container {
+    padding: 1.5rem 1rem;
+    border-radius: 16px;
+  }
+
+  form.d-flex {
+    flex-direction: column;
+  }
+
+  form.d-flex input[type="text"],
+  form.d-flex input[type="date"],
+  form.d-flex button {
+    width: 100%;
+    margin-bottom: 1rem;
+  }
+
+  #editForm {
+    width: 95%;
+  }
+}
+
+.list-group-item {
+  animation: fadeIn 400ms ease;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px);}
+  to { opacity: 1; transform: translateY(0);}
+}
+
+#editForm {
+  animation: modalFade 300ms cubic-bezier(.4,0,.2,1);
+}
+
+@keyframes modalFade {
+  from { opacity: 0; transform: scale(0.95);}
+  to { opacity: 1; transform: scale(1);}
+}
+
+body.dark-mode {
+  background: #181a1b !important;
+  color: #eaeaea !important;
+}
+
+body.dark-mode .container {
+  background: #222 !important;
+  color: #eaeaea !important;
+  box-shadow: 0 12px 30px rgba(30,30,30,0.27);
+}
+
+body.dark-mode .list-group-item {
+  background-color: #242526 !important;
+  color: #eaeaea !important;
+}
+
+body.dark-mode .btn-outline-dark,
+body.dark-mode .btn-outline-secondary,
+body.dark-mode .btn-outline-primary,
+body.dark-mode .btn-outline-danger {
+  border-color: #eaeaea !important;
+  color: #eaeaea !important;
+}
+
+body.dark-mode .btn-outline-dark:hover,
+body.dark-mode .btn-outline-secondary:hover,
+body.dark-mode .btn-outline-primary:hover,
+body.dark-mode .btn-outline-danger:hover {
+  background-color: #242526 !important;
+  color: #61dafb !important;
+}
+
+.filter-btn.active, .filter-btn:active {
+  background-color: #fd7590 !important;
+  color: #fff !important;
+  border-color: #fd7590 !important;
+}
+

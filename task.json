@@ -1,0 +1,12 @@
+[
+  {
+    "description": "Finish Python to-do app",
+    "due_date": "2025-07-25",
+    "completed": false
+  },
+  {
+    "description": "Push project to GitHub",
+    "due_date": "2025-07-26",
+    "completed": false
+  }
+]

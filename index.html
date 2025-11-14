@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>My To-Do List App</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body class="bg-light">
+    <div class="container mt-5">
+        <h2 class="mb-4 text-center">📝 To-Do List</h2>
+        <!-- Filter Buttons -->
+        <div class="mb-3 text-center">
+            <button class="btn btn-outline-secondary filter-btn" data-category="All">All</button>
+            <button class="btn btn-outline-info filter-btn" data-category="College">College</button>
+            <button class="btn btn-outline-info filter-btn" data-category="Work">Work</button>
+            <button class="btn btn-outline-info filter-btn" data-category="Home">Home</button>
+            <button class="btn btn-outline-info filter-btn" data-category="Other">Other</button>
+        </div>
+        <!-- Dark Mode Toggle -->
+        <div class="text-center mb-4">
+            <button id="darkModeToggle" class="btn btn-outline-dark">
+            🌙 Toggle Dark Mode
+            </button>
+        </div>        
+        <!-- Add New Task -->
+        <form action="/add" method="POST" class="d-flex mb-4">
+            <input type="text" name="description" placeholder="Task description" class="form-control me-2" required>
+            <input type="date" name="due_date" class="form-control me-2">
+            <select name="priority" class="form-select me-2" required>
+                <option value="High">High Priority</option>
+                <option value="Medium" selected>Medium Priority</option>
+                <option value="Low">Low Priority</option>
+            </select>
+            <select name="category" class="form-select me-2" required>
+                <option value="College">College Tasks</option>
+                <option value="Work">Work Tasks</option>
+                <option value="Home">Home Tasks</option>
+                <option value="Other">Other</option>
+            </select>
+            <button type="submit" class="btn btn-success">Add Task</button>
+        </form>
+        <!-- Search Box -->
+        <div class="mb-3 text-center">
+            <input type="text" id="searchBox" class="form-control d-inline-block" style="max-width:350px; display:inline;" placeholder="Search tasks...">
+        </div>
+        <!-- Progress Bar -->
+        <div class="mb-3">
+            <div class="progress" style="height: 25px;">
+                <div class="progress-bar bg-success" role="progressbar"
+                     style="width: {{ percent_complete }}%"
+                     aria-valuenow="{{ percent_complete }}" aria-valuemin="0" aria-valuemax="100">
+                    {{ percent_complete }}% Completed
+                </div>
+            </div>
+        </div>
+        <!-- Task List -->
+        <ul class="list-group">
+            {% for task in tasks %}
+            <li class="list-group-item d-flex justify-content-between align-items-center"
+                data-priority="{{ task.priority | default('Other') }}"
+                data-category="{{ task.category | default('Other') }}"
+                data-search="{{ task.description }} {{ task.category }} {{ task.priority }}">
+                <span>
+                    {% if task.completed %}
+                        <del>{{ task.description }}</del>
+                    {% else %}
+                        {{ task.description }}
+                    {% endif %}
+                    <span class="badge 
+                        {% if task.priority == 'High' %}bg-danger
+                        {% elif task.priority == 'Medium' %}bg-warning text-dark
+                        {% else %}bg-success
+                        {% endif %} ms-2"
+                    >{{ task.priority | default('Medium') }}</span>
+                    <span class="badge bg-info text-dark ms-2">{{ task.category | default('Other') }}</span>
+                    <small class="text-muted"> - {{ task.due_date }}</small>
+                </span>
+                <div>
+                    <a href="/toggle/{{ loop.index0 }}" class="btn btn-sm btn-outline-primary">✅</a>
+                    <button class="btn btn-sm btn-outline-secondary edit-btn" data-index="{{ loop.index0 }}">✏️</button>
+                    <a href="/delete/{{ loop.index0 }}" class="btn btn-sm btn-outline-danger">🗑️</a>
+                </div>
+            </li>
+            {% endfor %}
+        </ul>
+    </div>
+    <!-- Hidden Edit Modal Form -->
+    <div id="editForm" style="display:none; position:fixed; top:15%; left:0; right:0; margin:auto; background:white; z-index:1000; border:1px solid #ddd; padding:20px; box-shadow:0 0 20px rgba(0,0,0,0.2); max-width:400px;">
+        <form id="editTaskForm" method="POST">
+            <h5>Edit Task</h5>
+            <input id="editDescription" name="description" class="form-control mb-2" required>
+            <input id="editDueDate" name="due_date" type="date" class="form-control mb-2">
+            <select id="editPriority" name="priority" class="form-select mb-2" required>
+                <option value="High">High Priority</option>
+                <option value="Medium">Medium Priority</option>
+                <option value="Low">Low Priority</option>
+            </select>
+            <select id="editCategory" name="category" class="form-select mb-2" required>
+                <option value="College">College Tasks</option>
+                <option value="Work">Work Tasks</option>
+                <option value="Home">Home Tasks</option>
+                <option value="Other">Other</option>
+            </select>
+            <button type="submit" class="btn btn-primary">Save</button>
+            <button type="button" onclick="closeEdit()" class="btn btn-secondary ms-2">Cancel</button>
+        </form>
+    </div>
+    <!-- JSON data injection -->
+    <script id="tasks-data" type="application/json">
+        {{ tasks | tojson | safe }}
+    </script>
+    <!-- JavaScript -->
+    <script>
+    const tasks = JSON.parse(document.getElementById('tasks-data').textContent);
+    document.addEventListener("DOMContentLoaded", function() {
+        // Edit button modal logic
+        document.querySelectorAll('.edit-btn').forEach(function(button) {
+            button.addEventListener('click', function(e) {
+                e.preventDefault();
+                const index = parseInt(button.getAttribute('data-index'));
+                openEdit(index);
+            });
+        });
+        // Filter by category
+        document.querySelectorAll('.filter-btn').forEach(btn => {
+            btn.addEventListener('click', function() {
+                const selected = btn.getAttribute('data-category');
+                document.querySelectorAll('.list-group-item').forEach(item => {
+                    if (selected === "All" || item.getAttribute('data-category') === selected) {
+                        item.style.display = "";
+                    } else {
+                        item.style.display = "none";
+                    }
+                });
+                document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+            });
+        });
+        // Dark mode preference on load
+        if (localStorage.getItem('theme') === 'dark') {
+            document.body.classList.add('dark-mode');
+        }
+    });
+    // Edit Modal Logic
+    function openEdit(index) {
+        const task = tasks[index];
+        document.getElementById('editTaskForm').action = '/edit/' + index;
+        document.getElementById('editDescription').value = task.description;
+        document.getElementById('editDueDate').value = task.due_date;
+        document.getElementById('editPriority').value = task.priority || 'Medium';
+        document.getElementById('editCategory').value = task.category || 'Other';
+        document.getElementById('editForm').style.display = 'block';
+    }
+    function closeEdit() {
+        document.getElementById('editForm').style.display = 'none';
+    }
+    // Dark Mode
+    document.getElementById('darkModeToggle').addEventListener('click', function() {
+        document.body.classList.toggle('dark-mode');
+        if (document.body.classList.contains('dark-mode')) {
+            localStorage.setItem('theme', 'dark');
+        } else {
+            localStorage.setItem('theme', 'light');
+        }
+    });
+    // Search/filter by text input
+    document.getElementById('searchBox').addEventListener('input', function() {
+        const query = this.value.trim().toLowerCase();
+        document.querySelectorAll('.list-group-item').forEach(item => {
+            const text = item.getAttribute('data-search').toLowerCase();
+            if (!query || text.includes(query)) {
+                item.style.display = "";
+            } else {
+                item.style.display = "none";
+            }
+        });
+    });
+    </script>
+</body>
+</html>
